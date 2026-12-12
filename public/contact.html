@@ -33,14 +33,8 @@
         <div class="auth-left">
             <div class="auth-brand">
                 <div class="brand-logo">📬 Contact Us</div>
-                <h2>We'd Love to Hear From You</h2>
-                <p>Questions, feedback, or just want to say hello? Reach out anytime.</p>
-                <div class="brand-features">
-                    <div class="feature">📧 support@shopeasy.in</div>
-                    <div class="feature">📞 +91 98765 43210</div>
-                    <div class="feature">📍 Mumbai, Maharashtra</div>
-                    <div class="feature">⏰ Mon–Sat, 9am – 6pm</div>
-                </div>
+                <h2>Contact Form Demo</h2>
+                <p>This form does not send or save your message.</p>
             </div>
         </div>
 
@@ -48,7 +42,7 @@
         <div class="auth-right">
             <div class="auth-card" style="max-width: 480px;">
                 <h2>Send a Message</h2>
-                <p class="auth-subtitle">We'll get back to you within 24 hours</p>
+                <p class="auth-subtitle">Demo only. Nothing is sent.</p>
 
                 <div class="form-group">
                     <label>Name</label>
@@ -78,9 +72,10 @@
             const email = document.getElementById('contact-email').value.trim();
             const msg   = document.getElementById('contact-msg').value.trim();
             if (!name || !email || !msg) { alert('Please fill all fields!'); return; }
-            alert(`Thanks ${name}! We'll get back to you at ${email} within 24 hours.`);
+            alert(`Thanks ${name}! This is a demo, so your message was not sent.`);
             window.location.href = 'index.html';
         }
     </script>
+    <p style="text-align:center; padding:1rem;">Demo store. No real payments.</p>
 </body>
 </html>

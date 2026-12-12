@@ -132,7 +132,7 @@
                         <option>Bank of Baroda</option>
                         <option>Canara Bank</option>
                     </select>
-                    <span class="pay-hint">You will be redirected to your bank's secure page</span>
+                    <span class="pay-hint">Demo only. You will not be sent to any bank.</span>
                 </div>
 
             </div>
@@ -147,10 +147,6 @@
                         <span>Subtotal</span>
                         <span>₹<span id="pay-subtotal">0</span></span>
                     </div>
-                    <div class="summary-row">
-                        <span>Delivery</span>
-                        <span class="free-tag">FREE</span>
-                    </div>
                     <div class="summary-divider"></div>
                     <div class="summary-row summary-total">
                         <span>Total</span>
@@ -158,13 +154,13 @@
                     </div>
 
                     <button class="place-order-btn" onclick="processPayment()">
-                        Pay Now
+                        Place Demo Order
                     </button>
                     <a href="cart.html" class="continue-link">← Back to Cart</a>
                 </div>
 
                 <div class="pay-secure-note">
-                    🔒 100% Secure Payment — SSL Encrypted
+                    Demo store. No real payments. Do not enter real card or UPI details.
                 </div>
             </div>
         </div>
@@ -174,8 +170,8 @@
     <div class="success-screen" id="success-screen" style="display:none">
         <div class="success-card">
             <div class="success-icon">✓</div>
-            <h2>Order Placed!</h2>
-            <p class="success-sub">Thank you for shopping with ShopEasy</p>
+            <h2>Demo Order Placed!</h2>
+            <p class="success-sub">No money was taken. Nothing will be shipped.</p>
             <div class="success-order-id">Order ID: <strong id="order-id-display"></strong></div>
             <div class="success-details">
                 <div class="success-row">
@@ -185,10 +181,6 @@
                 <div class="success-row">
                     <span>Amount</span>
                     <span id="success-amount">—</span>
-                </div>
-                <div class="success-row">
-                    <span>Delivery</span>
-                    <span>3–5 Business Days</span>
                 </div>
             </div>
             <p class="success-redirect">Redirecting to home in <span id="countdown">3</span>s...</p>

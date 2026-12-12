@@ -43,7 +43,7 @@
 
                 <!-- DELIVERY ADDRESS -->
                 <div class="delivery-section" id="delivery-section" style="display:none">
-                    <h4>📍 Delivery Address</h4>
+                    <h4>📍 Delivery Address (use sample details)</h4>
                     <div class="delivery-grid">
                         <input type="text" id="del-name" placeholder="Full Name" />
                         <input type="tel" id="del-phone" placeholder="Phone Number" />
@@ -76,14 +76,6 @@
                         <span>Subtotal</span>
                         <span>₹<span id="total-price">0</span></span>
                     </div>
-                    <div class="summary-row">
-                        <span>Delivery</span>
-                        <span class="free-tag">FREE</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Discount</span>
-                        <span class="discount-tag">− ₹0</span>
-                    </div>
 
                     <div class="summary-divider"></div>
 
@@ -93,17 +85,10 @@
                     </div>
 
                     <button class="place-order-btn" onclick="syncAndOrder()">
-                        Place Order
+                        Place Demo Order
                     </button>
 
                     <a href="index.html" class="continue-link">← Continue Shopping</a>
-                </div>
-
-                <!-- TRUST BADGES -->
-                <div class="trust-badges">
-                    <div class="trust-badge">🔒 Secure Checkout</div>
-                    <div class="trust-badge">🚚 Free Delivery</div>
-                    <div class="trust-badge">↩️ Easy Returns</div>
                 </div>
             </div>
         </div>
@@ -121,5 +106,6 @@
 
         function syncAndOrder() { placeOrder(); }
     </script>
+    <p style="text-align:center; padding:1rem;">Demo store. No real payments.</p>
 </body>
 </html>
