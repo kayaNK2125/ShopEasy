@@ -7,6 +7,18 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+// On the live site, allow only what the frontend needs
+app.use((req, res, next) => {
+    const allowed =
+        (req.method === 'GET' && req.path.startsWith('/products')) ||
+        (req.method === 'POST' && ['/login', '/adduser', '/addorder'].includes(req.path));
+
+    if (process.env.VERCEL && !allowed) {
+        return res.status(403).send('Disabled in the live demo');
+    }
+    next();
+});
+
 app.use(express.static('public'));
 
 // connect to MongoDB Atlas
@@ -166,7 +178,7 @@ app.post('/addorder', async (req, res) => {
 // LOGIN - check email + password
 app.post('/login', async (req, res) => {
     const { email, password } = req.body;
-    const user = await User.findOne({ email, password });
+    const user = await User.findOne({ email, password }).select('-password');
     if (!user) return res.status(401).json({ message: 'Invalid email or password' });
     res.json({ message: 'Login successful', user });
 });
