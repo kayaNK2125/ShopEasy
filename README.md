@@ -2,6 +2,8 @@
 
 **Shop Smart. Live Better.**
 
+> **Demo store. No real payments, no deliveries.** Please use fake details.
+
 ShopEasy is a full-stack e-commerce web application built as an individual project during the **PBEL (Project Based Experiential Learning) | IBM-NASSCOM Virtual Internship Program**.
 
 The project combines a responsive frontend with a Node.js/Express backend and MongoDB Atlas database to provide a complete product browsing, cart, checkout, and order flow.
@@ -14,7 +16,7 @@ The project combines a responsive frontend with a Node.js/Express backend and Mo
 * 📦 Dynamic product listing from MongoDB Atlas
 * 🔎 Product search and category filtering
 * 🛒 Shopping cart with quantity management
-* 🔐 User registration and login
+* 🔐 User registration and login with bcrypt password hashing
 * 📋 Checkout and order flow
 * 🔄 REST API CRUD operations for products
 * 🧪 API testing with Postman
@@ -23,7 +25,12 @@ The project combines a responsive frontend with a Node.js/Express backend and Mo
 * 📦 Order confirmation with generated order ID
 * ☁️ Vercel deployment
 
-> **Note:** The payment section is currently a simulated checkout/payment-method flow. A real payment gateway such as Razorpay has not been integrated.
+## ⚠️ Limitations
+
+* Payment is simulated. No payment gateway is connected.
+* The contact form does not send or save messages.
+* There is no token or session-based authentication. Login state is kept in the browser.
+* Admin-style routes are blocked on the live Vercel deployment and work only locally.
 
 ---
 
@@ -122,6 +129,8 @@ JavaScript renders product cards
 
 ## 🔌 API Endpoints
 
+On the live site, only `GET /products`, `GET /products/:id`, `POST /login`, `POST /adduser` and `POST /addorder` are allowed. The rest work only when run locally.
+
 ### Products
 
 | Method | Endpoint        | Purpose             |
@@ -183,7 +192,7 @@ Do **not** commit `.env` to GitHub.
 node index.js
 ```
 
-The application will run locally through the Node.js/Express server.
+The API runs at `http://localhost:3000`. This server does not serve the HTML pages; on Vercel they are served from `public/`.
 
 ---
 
