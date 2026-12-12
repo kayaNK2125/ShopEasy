@@ -132,23 +132,28 @@ async function register() {
     if (password && confirm !== password) { showError('reg-confirm-error', 'Passwords do not match'); valid = false; }
     if (!valid) return;
 
+    const btn = document.querySelector('[onclick="register()"]');
+    btn.disabled = true;
+    btn.textContent = 'Please wait...';
+
     try {
-        await fetch('/adduser', {
+        const response = await fetch('/adduser', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                id: Date.now(),  // unique id using current timestamp
-                name,
-                email,
-                phone,
-                password
-            })
+            body: JSON.stringify({ id: Date.now(), name, email, phone, password })
         });
+
+        if (!response.ok) {
+            showError('reg-email-error', await response.text());
+            return;
+        }
 
         alert('Account created successfully! Please login. 🎉');
         showLogin();
-
     } catch (error) {
         showError('reg-email-error', 'Registration failed. Try again.');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
     }
 }

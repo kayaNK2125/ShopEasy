@@ -139,6 +139,7 @@ app.get('/users/:id', async (req, res) => {
 app.post('/adduser', async (req, res) => {
     const { id, name, email, phone, password } = req.body;
     if (!password) return res.status(400).send('Password required');
+    if (await User.findOne({ email })) return res.status(409).send('Email already registered');
     const user = new User({ id, name, email, phone, password: await bcrypt.hash(String(password), 10) });
     await user.save();
     res.send('User added!');
