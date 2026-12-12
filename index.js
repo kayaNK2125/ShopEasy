@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 const app = express();
@@ -136,7 +137,9 @@ app.get('/users/:id', async (req, res) => {
 
 // CREATE - add user
 app.post('/adduser', async (req, res) => {
-    const user = new User(req.body);
+    const { id, name, email, phone, password } = req.body;
+    if (!password) return res.status(400).send('Password required');
+    const user = new User({ id, name, email, phone, password: await bcrypt.hash(String(password), 10) });
     await user.save();
     res.send('User added!');
 });
@@ -177,10 +180,13 @@ app.post('/addorder', async (req, res) => {
 
 // LOGIN - check email + password
 app.post('/login', async (req, res) => {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email, password }).select('-password');
-    if (!user) return res.status(401).json({ message: 'Invalid email or password' });
-    res.json({ message: 'Login successful', user });
+    const email = String(req.body.email || '');
+    const password = String(req.body.password || '');
+    const user = await User.findOne({ email });
+    const ok = user && user.password && await bcrypt.compare(password, user.password);
+    if (!ok) return res.status(401).json({ message: 'Invalid email or password' });
+    const { password: _, ...safeUser } = user.toObject();
+    res.json({ message: 'Login successful', user: safeUser });
 });
 
 // contact page route
